@@ -1,0 +1,78 @@
+@use "../../variables" as *;
+
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 3rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  z-index: 9999;
+
+  &__logo {
+    font-family: $font-headline;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: $color-primary-container;
+    text-decoration: none;
+  }
+
+  &__links {
+    display: none;
+    @media (min-width: 768px) {
+      display: flex;
+      gap: 2rem;
+      height: 100%;
+    }
+  }
+
+  &__link {
+    text-decoration: none;
+    color: $color-surface-variant;
+    display: flex;
+    align-items: center;
+    transition: color 0.3s;
+
+    &--active {
+      color: $color-primary;
+      font-weight: bold;
+      border-bottom: 2px solid $color-primary;
+    }
+
+    &:hover {
+      color: $color-primary-container;
+    }
+  }
+  &__actions {
+    display: flex;
+    gap: 1rem;
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      svg {
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
+        min-height: 24px;
+        color: $color-surface-variant;
+      }
+
+      &:hover svg {
+        color: $color-primary;
+      }
+    }
+  }
+}

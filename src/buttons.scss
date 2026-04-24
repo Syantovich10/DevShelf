@@ -1,0 +1,32 @@
+@use './variables' as *;
+
+.btn-primary {
+  background: $color-primary;
+  color: white;
+  border: none;
+  height: 44px;
+  padding: 0 32px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s;
+
+  &:hover { background: $color-primary-container; }
+}
+
+.buy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: $color-primary;
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &__icon {
+    font-size: 1.1rem;
+  }
+}

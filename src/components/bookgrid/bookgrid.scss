@@ -1,0 +1,84 @@
+@use "../../variables" as *;
+@use "../../buttons" as *;
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-grid-container {
+  padding: 2rem 3rem;
+  margin-top: 56px;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.book-grid__actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.book-link {
+  text-decoration: none;
+  color: $color-primary
+}
+
+.book-card {
+  background: white;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.3s;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-5px);
+    .book-card__name { color: $color-primary; }
+  }
+
+  &__cover {
+    height: 280px;
+    @include flex-center;
+    position: relative;
+    padding: 1.5rem;
+    text-align: center;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #f0ece4;
+
+  }
+
+  &__badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: rgba(255,255,255,0.8);
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  &__info {
+    padding: 1.5rem;
+    flex-grow: 1;
+  }
+
+  &__name {
+    margin: 0 0 0.25rem 0;
+    font-size: 1rem;
+  }
+
+  &__author {
+    font-size: 0.875rem;
+    color: $color-surface-variant;
+    margin: 0;
+  }
+}

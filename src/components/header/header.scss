@@ -1,0 +1,17 @@
+@use "../../variables" as *;
+
+
+.header {
+  margin-bottom: 3rem;
+
+  &__title {
+    font-family: $font-headline;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  &__subtitle {
+    color: $color-surface-variant;
+    font-size: 1.125rem;
+  }
+}

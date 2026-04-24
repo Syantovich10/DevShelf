@@ -1,0 +1,85 @@
+@use '../../variables' as *;
+@use '../../container' as *;
+
+
+.header {
+  margin-bottom: 40px;
+  &__title { font-family: $font-headline; font-size: 2.5rem; margin-bottom: 30px; }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  border-bottom: 4px solid $color-primary-container;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+
+  &__num { font-size: 2rem; font-weight: 700; color: $color-primary; }
+  &__label { font-size: 0.7rem; text-transform: uppercase; color: $color-on-surface; font-weight: 600; }
+}
+
+
+.section-badge {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; color: $color-surface-variant;
+  margin: 40px 0 20px;
+
+  &__dot { width: 8px; height: 8px; background: $color-primary-container; border-radius: 50%; }
+}
+
+.book-item {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex; gap: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+  transition: 0.3s;
+
+  &:hover { background: #eef0ee; }
+
+  &__img { width: 70px; height: 100px; object-fit: cover; border-radius: 4px; }
+  &__details { flex: 1; }
+
+  &__top {
+    display: flex; justify-content: space-between;
+    h3 { font-family: $font-headline; font-size: 1.25rem; line-height: 1.2; }
+    p { color: $color-surface-variant; font-size: 0.9rem; }
+  }
+
+  &__counter {
+    font-family: monospace; font-size: 12px; background: #f0f0f0;
+    padding: 4px 8px; border-radius: 4px; height: fit-content;
+  }
+
+  &__actions {
+    display: flex; gap: 10px; align-items: center;
+    .input-pp {
+      width: 60px; border: none; border-bottom: 2px solid $color-surface;
+      background: transparent; padding: 4px; outline: none;
+      &:focus { border-color: $color-primary; }
+    }
+    .btn-add {
+      border: 1px solid $color-surface; background: transparent;
+      color: $color-primary; padding: 6px 16px; border-radius: 10px;
+      font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      &:hover { background: #fff; border-color: $color-primary; }
+    }
+  }
+}
+
+.progress {
+  height: 6px; background: #e2e2e2; border-radius: 10px;
+  margin: 15px 0; overflow: hidden;
+  &__bar { height: 100%; background: $color-primary-container; }
+}
+
+
+@media (max-width: 600px) {
+  .book-item { flex-direction: column; }
+}
